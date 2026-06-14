@@ -51,6 +51,51 @@ body.light-theme{
     --option-text: #15223f;
 }
 
+body.light-theme h1{
+    color: #10203b;
+    text-shadow: 0 8px 20px rgba(16, 32, 59, 0.08);
+}
+
+body.light-theme .hero-text,
+body.light-theme .progress-head,
+body.light-theme .dashboard-header,
+body.light-theme .dashboard-header p,
+body.light-theme .recommendation h2,
+body.light-theme .recommendation pre,
+body.light-theme .hero-badge,
+body.light-theme .theme-toggle,
+body.light-theme .progress-pill{
+    color: #10203b;
+}
+
+body.light-theme .hero-text{
+    color: rgba(16, 32, 59, 0.78);
+}
+
+body.light-theme .progress-head{
+    color: rgba(16, 32, 59, 0.7);
+}
+
+body.light-theme .dashboard-header{
+    color: #1e3f6a;
+}
+
+body.light-theme .dashboard-header p,
+body.light-theme .recommendation pre{
+    color: rgba(16, 32, 59, 0.8);
+}
+
+body.light-theme .hero-badge{
+    background: rgba(16, 32, 59, 0.08);
+    border-color: rgba(16, 32, 59, 0.14);
+}
+
+body.light-theme .theme-toggle{
+    background: rgba(255,255,255,0.88);
+    border-color: rgba(16, 32, 59, 0.16);
+    color: var(--button-text);
+}
+
 body{
     min-height: 100vh;
     display: flex;
