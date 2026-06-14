@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Mood Wellness Recommendation System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <div class="hero-panel">
+        <div class="hero-copy">
+            <h1>🌿 AI Mood Wellness Recommendation System</h1>
+            <p class="hero-text">Answer a few simple questions and receive a polished, professional mood assessment with tailored wellness guidance.</p>
+        </div>
+        <div class="hero-actions">
+            <div class="hero-badge">12 Questions · Fast Personalized Insights</div>
+            <button type="button" class="theme-toggle" id="themeToggle">Switch to Light Mode</button>
+        </div>
+    </div>
+
+    <div class="progress-head">
+        <span id="progressLabel">Question 1 of 12</span>
+        <span class="progress-pill">Secure & confidential</span>
+    </div>
+
+    <div class="progress-container">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <form id="moodForm" action="/predict" method="post">
+
+        <div class="question active" id="q1">
+            <h2>👤 What is your Name?</h2>
+            <input type="text" name="name" required>
+            <button type="button" onclick="nextQuestion(2)">Next</button>
+        </div>
+
+        <div class="question" id="q2">
+            <h2>🎂 What is your Age?</h2>
+            <input type="number" name="age" min="10" max="100" required>
+            <button type="button" onclick="nextQuestion(3)">Next</button>
+        </div>
+
+        <div class="question" id="q3">
+            <h2>😴 How would you rate your sleep quality?</h2>
+            <select name="sleep" required>
+                <option value="">Select</option>
+                <option value="2">Very Poor</option>
+                <option value="4">Poor</option>
+                <option value="6">Average</option>
+                <option value="8">Good</option>
+                <option value="10">Excellent</option>
+            </select>
+            <button type="button" onclick="nextQuestion(4)">Next</button>
+        </div>
+
+        <div class="question" id="q4">
+            <h2>😟 How stressed do you feel today?</h2>
+            <select name="stress" required>
+                <option value="">Select</option>
+                <option value="2">Very Low</option>
+                <option value="4">Low</option>
+                <option value="6">Moderate</option>
+                <option value="8">High</option>
+                <option value="10">Very High</option>
+            </select>
+            <button type="button" onclick="nextQuestion(5)">Next</button>
+        </div>
+
+        <div class="question" id="q5">
+            <h2>⚡ How is your energy level today?</h2>
+            <select name="energy" required>
+                <option value="">Select</option>
+                <option value="2">Very Low</option>
+                <option value="4">Low</option>
+                <option value="6">Moderate</option>
+                <option value="8">High</option>
+                <option value="10">Excellent</option>
+            </select>
+            <button type="button" onclick="nextQuestion(6)">Next</button>
+        </div>
+
+        <div class="question" id="q6">
+            <h2>🎯 How motivated are you today?</h2>
+            <select name="motivation" required>
+                <option value="">Select</option>
+                <option value="2">Not Motivated</option>
+                <option value="4">Slightly Motivated</option>
+                <option value="6">Moderately Motivated</option>
+                <option value="8">Motivated</option>
+                <option value="10">Highly Motivated</option>
+            </select>
+            <button type="button" onclick="nextQuestion(7)">Next</button>
+        </div>
+
+        <div class="question" id="q7">
+            <h2>😰 How often have you felt anxious this week?</h2>
+            <select name="anxiety" required>
+                <option value="">Select</option>
+                <option value="2">Never</option>
+                <option value="4">Rarely</option>
+                <option value="6">Sometimes</option>
+                <option value="8">Often</option>
+                <option value="10">Very Often</option>
+            </select>
+            <button type="button" onclick="nextQuestion(8)">Next</button>
+        </div>
+
+        <div class="question" id="q8">
+            <h2>🏃 How often do you exercise?</h2>
+            <select name="exercise" required>
+                <option value="">Select</option>
+                <option value="2">Never</option>
+                <option value="4">1-2 Days/Week</option>
+                <option value="6">3-4 Days/Week</option>
+                <option value="8">5-6 Days/Week</option>
+                <option value="10">Daily</option>
+            </select>
+            <button type="button" onclick="nextQuestion(9)">Next</button>
+        </div>
+
+        <div class="question" id="q9">
+            <h2>💧 How well do you stay hydrated?</h2>
+            <select name="water" required>
+                <option value="">Select</option>
+                <option value="2">Very Poor</option>
+                <option value="4">Poor</option>
+                <option value="6">Average</option>
+                <option value="8">Good</option>
+                <option value="10">Excellent</option>
+            </select>
+            <button type="button" onclick="nextQuestion(10)">Next</button>
+        </div>
+
+        <div class="question" id="q10">
+            <h2>📱 Daily Social Media Usage?</h2>
+            <select name="social" required>
+                <option value="">Select</option>
+                <option value="10">Less than 1 Hour</option>
+                <option value="8">1-2 Hours</option>
+                <option value="6">2-4 Hours</option>
+                <option value="4">4-6 Hours</option>
+                <option value="2">More than 6 Hours</option>
+            </select>
+            <button type="button" onclick="nextQuestion(11)">Next</button>
+        </div>
+
+        <div class="question" id="q11">
+            <h2>🤝 How connected do you feel with family and friends?</h2>
+            <select name="connection" required>
+                <option value="">Select</option>
+                <option value="2">Very Isolated</option>
+                <option value="4">Somewhat Isolated</option>
+                <option value="6">Neutral</option>
+                <option value="8">Connected</option>
+                <option value="10">Very Connected</option>
+            </select>
+            <button type="button" onclick="nextQuestion(12)">Next</button>
+        </div>
+
+        <div class="question" id="q12">
+            <h2>💼 How would you rate your workload?</h2>
+            <select name="workload" required>
+                <option value="">Select</option>
+                <option value="2">Very Light</option>
+                <option value="4">Light</option>
+                <option value="6">Moderate</option>
+                <option value="8">Heavy</option>
+                <option value="10">Very Heavy</option>
+            </select>
+            <button type="button" onclick="showLoading()">Analyze & Recommend</button>
+        </div>
+
+    </form>
+
+    <div id="loadingScreen" style="display:none;">
+        <div class="loader"></div>
+        <h2 id="loadingText">🧠 Analyzing Behavioral Patterns...</h2>
+    </div>
+
+    {% if mood %}
+    <div class="dashboard-header">
+        <h2>Wellness Summary</h2>
+        <p>Review your mood score, see your key profile metrics, and explore recommendations designed for your current state.</p>
+    </div>
+
+    <div class="dashboard">
+
+        <div class="card">
+            <h3>👤 Name</h3>
+            <p>{{ name }}</p>
+        </div>
+
+        <div class="card">
+            <h3>🎂 Age</h3>
+            <p>{{ age }}</p>
+        </div>
+
+        <div class="card">
+            <h3>😊 Mood</h3>
+            <p>{{ mood }}</p>
+        </div>
+
+        <div class="card">
+            <h3>🏆 Wellness Score</h3>
+            <p>{{ score }}/100</p>
+        </div>
+
+    </div>
+
+    <div class="recommendation">
+        <h2>🌿 Personalized Recommendations</h2>
+        <pre>{{ recommendation }}</pre>
+    </div>
+    {% endif %}
+
+</div>
+
+<script>
+
+const totalQuestions = 12;
+
+function nextQuestion(next){
+    document.querySelectorAll('.question').forEach(q=>{
+        q.classList.remove('active');
+    });
+
+    document.getElementById('q'+next).classList.add('active');
+
+    const currentStep = Math.min(next-1, totalQuestions);
+    document.getElementById('progressBar').style.width =
+    (currentStep/totalQuestions)*100 + "%";
+    document.getElementById('progressLabel').textContent =
+        `Question ${currentStep} of ${totalQuestions}`;
+}
+
+const msgs = [
+"🧠 Analyzing Behavioral Patterns...",
+"📊 Processing Wellness Indicators...",
+"🤖 Generating Personalized Insights...",
+"🌿 Preparing Wellness Report..."
+];
+
+let i = 0;
+
+function showLoading(){
+
+    document.getElementById("moodForm").style.display="none";
+    document.getElementById("loadingScreen").style.display="block";
+    document.getElementById("progressLabel").textContent = "Analyzing & generating recommendations…";
+
+    let interval=setInterval(()=>{
+        document.getElementById("loadingText").innerHTML =
+        msgs[i % msgs.length];
+        i++;
+    },1000);
+
+    setTimeout(()=>{
+        clearInterval(interval);
+        document.getElementById("moodForm").submit();
+    },4000);
+}
+
+function setTheme(theme) {
+    const body = document.body;
+    const toggle = document.getElementById('themeToggle');
+    body.classList.toggle('light-theme', theme === 'light');
+    toggle.textContent = theme === 'light' ? 'Switch to Dark Mode' : 'Switch to Light Mode';
+    localStorage.setItem('themeMode', theme);
+}
+
+function initTheme() {
+    const savedTheme = localStorage.getItem('themeMode');
+    if (savedTheme) {
+        setTheme(savedTheme);
+        return;
+    }
+
+    const prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
+    setTheme(prefersLight ? 'light' : 'dark');
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+    initTheme();
+    document.getElementById('themeToggle').addEventListener('click', () => {
+        const current = document.body.classList.contains('light-theme') ? 'light' : 'dark';
+        setTheme(current === 'light' ? 'dark' : 'light');
+    });
+});
+
+</script>
+
+</body>
+</html>
